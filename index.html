@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lanstitut Entrance Examination</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFBF6;
+    --card:#FFFFFF;
+    --ink:#1F2A30;
+    --slate:#56626A;
+    --line:#E1E4D8;
+    --navy:#1F3B5C;
+    --green:#2E9E5B;
+    --green-dark:#237A46;
+    --lime:#D6E85A;
+    --lime-soft:#F3F8D6;
+    --lilac:#C9BFE3;
+    --sun:#F7DE8D;
+    --amber:#A8763A;
+    --red:#B23B32;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:600;margin:0 0 .4em;color:var(--ink);}
+  p{margin:0 0 1em;color:var(--slate);}
+  a.plain{color:var(--green-dark);}
+  .screen{max-width:720px;margin:0 auto;padding:40px 24px 80px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;overflow-wrap:break-word;}
+  .eyebrow{color:var(--green-dark);font-size:14px;font-weight:700;margin-bottom:8px;}
+  label{display:block;font-weight:500;font-size:14px;margin-bottom:6px;}
+  input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);margin-bottom:16px;}
+  input:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green);}
+  textarea{min-height:280px;resize:vertical;line-height:1.6;}
+  button{font:inherit;font-weight:600;font-size:15px;padding:12px 22px;border-radius:6px;border:none;cursor:pointer;}
+  button:disabled{opacity:.45;cursor:not-allowed;}
+  .btn-primary{background:var(--green-dark);color:#fff;}
+  .btn-primary:hover:not(:disabled){background:var(--green);}
+  .btn-secondary{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .btn-danger{background:var(--red);color:#fff;}
+  .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
+  .note{background:var(--lime-soft);border:1px solid #C9DA6A;color:#45531A;padding:10px 14px;border-radius:6px;font-size:14px;margin-bottom:16px;}
+  .warn{background:#FBEFE0;border:1px solid var(--amber);color:#6F4A12;padding:10px 14px;border-radius:6px;font-size:14px;margin:14px 0;}
+  .error{background:#FBE9E7;border:1px solid var(--red);color:#7C221B;padding:10px 14px;border-radius:6px;font-size:14px;margin:14px 0;}
+  .hint{font-size:13px;color:var(--slate);}
+  .rules li{margin-bottom:6px;color:var(--slate);}
+
+  /* landing */
+  .hero{background:linear-gradient(160deg,var(--lime-soft) 0%,var(--paper) 60%);border-bottom:1px solid var(--line);padding:44px 24px 32px;}
+  .hero-inner{max-width:720px;margin:0 auto;}
+  .wordmark{font-family:'Poppins',sans-serif;font-weight:700;font-size:26px;color:var(--navy);letter-spacing:-.01em;}
+  .wordmark small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--slate);margin-top:-4px;}
+  .hero h1{font-size:clamp(24px,5vw,34px);margin-top:22px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .chip{font-size:13px;font-weight:600;padding:6px 12px;border-radius:20px;background:var(--card);border:1px solid var(--line);}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;}
+  .demo-banner{background:var(--sun);color:#5B4A12;text-align:center;font-size:13px;font-weight:600;padding:6px 12px;}
+
+  /* exam chrome */
+  .topbar{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;}
+  .topbar .brand{font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:16px;padding:4px 12px;border-radius:6px;background:rgba(255,255,255,.12);}
+  .timer.low{background:var(--red);}
+  .progress-label{font-size:13px;opacity:.85;}
+
+  .part-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:26px 0 4px;}
+  .part-title h3{margin:0;font-size:17px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:12px 0;}
+  .qdot{height:44px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--slate);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  .qdot.draft{background:#FBF1DA;border-color:var(--amber);color:var(--amber);}
+  .qdot.done{background:var(--green);border-color:var(--green);color:#fff;cursor:default;}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--slate);}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+
+  .qmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:13px;color:var(--slate);margin-bottom:6px;}
+  .qmeta .tag{font-weight:600;color:var(--green-dark);}
+  .prompt{font-size:18px;line-height:1.6;margin:10px 0 18px;color:var(--ink);font-weight:500;user-select:none;-webkit-user-select:none;}
+  .instructions{font-size:15px;color:var(--slate);margin:-6px 0 18px;user-select:none;-webkit-user-select:none;}
+  .option{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;cursor:pointer;background:var(--card);}
+  .option:hover{border-color:var(--green);}
+  .option input{margin:3px 0 0;flex-shrink:0;}
+  .option .key{font-weight:700;color:var(--navy);min-width:18px;}
+  .option.checked{border-color:var(--green);background:#F1F8F3;}
+  .wordcount{display:flex;justify-content:space-between;font-size:13px;color:var(--slate);margin-top:-8px;}
+  .wordcount .ok{color:var(--green-dark);font-weight:600;}
+  .wordcount .bad{color:var(--amber);font-weight:600;}
+  .violation-banner{background:var(--red);color:#fff;font-size:14px;padding:10px 24px;text-align:center;}
+  .final{text-align:center;padding:60px 0;}
+
+  @media (max-width:480px){
+    .screen{padding:28px 16px 60px;}
+    .hero{padding:32px 16px 24px;}
+    .card{padding:20px;}
+    .topbar{padding:10px 16px;}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   CONFIG
+   Paste the Apps Script Web App URL here after deploying backend.gs.
+   While it still says REPLACE_WITH, the page runs in DEMO mode with three
+   sample questions and sends nothing anywhere.
+   ============================================================ */
+const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbyZFTvHM4_uadK1-R9kewTIX1xqgpaR0smA5QxiIZw37WRsqLrDJBC5o-ZBHtXAgZMo/exec";
+const DEMO = ENDPOINT_URL.indexOf("REPLACE_WITH") === 0;
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  screen: "landing",          // landing | instructions | map | question | submitting | done
+  cfg: null,                  // public settings from ?action=config
+  email: "", code: "", name: "",
+  error: "",
+  attemptId: null,
+  questions: [],
+  answers: {},                // id -> {selected, text, timeSpent, submitted}
+  currentId: null,
+  deadline: 0,                // local ms when time is up (corrected for clock difference with the server)
+  timerHandle: null,
+  qStart: null,
+  active: false,              // exam running
+  tabSwitches: 0,
+  tabLimit: 2,
+  confirmFinish: false,
+  lengthWarned: {},           // essay id -> true once the length warning was shown
+  inflight: [],
+  doneReason: null
+};
+
+const params = new URLSearchParams(location.search);
+state.email = (params.get("email") || "").trim();
+state.code = (params.get("code") || "").trim().toUpperCase();
+
+/* ============================================================
+   BACKEND
+   ============================================================ */
+async function apiGet(action, query){
+  if(DEMO) return demoGet(action);
+  const qs = new URLSearchParams(Object.assign({action}, query || {})).toString();
+  const res = await fetch(ENDPOINT_URL + "?" + qs);
+  return res.json();
+}
+
+// Apps Script can't answer a CORS preflight, so posts go as text/plain with no-cors.
+// The reply can't be read; a network failure is retried a few times.
+function apiPost(payload){
+  if(DEMO){ console.info("[demo] would send", payload); return Promise.resolve(); }
+  const body = JSON.stringify(payload);
+  const send = attempt => fetch(ENDPOINT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body})
+    .catch(err => {
+      if(attempt >= 3) { console.warn("Could not save", payload.type, err); return; }
+      return new Promise(r => setTimeout(r, 1500 * attempt)).then(() => send(attempt + 1));
+    });
+  const p = send(1);
+  state.inflight.push(p);
+  return p;
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function fmt(sec){ sec = Math.max(0, Math.round(sec)); const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60; return (h ? h + ":" + String(m).padStart(2,"0") : m) + ":" + String(s).padStart(2,"0"); }
+function words(t){ const m = String(t || "").trim().match(/\S+/g); return m ? m.length : 0; }
+function shuffled(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function formatIST(ms){ return new Date(ms).toLocaleString("en-IN", {timeZone:"Asia/Kolkata", day:"numeric", month:"short", hour:"numeric", minute:"2-digit", hour12:true}) + " IST"; }
+function support(){ const e = (state.cfg && state.cfg.supportEmail) || ""; return e ? `<a class="plain" href="mailto:${esc(e)}">${esc(e)}</a>` : "the Lanstitut team"; }
+function unanswered(){ return state.questions.filter(q => !state.answers[q.id].submitted); }
+
+// Unsent essay drafts survive a page reload on this device.
+function draftKey(){ return "lanstitut_drafts_" + state.attemptId; }
+function saveDrafts(){
+  try{
+    const d = {};
+    state.questions.forEach(q => { const a = state.answers[q.id]; if(!a.submitted && (a.text || a.selected)) d[q.id] = {text:a.text, selected:a.selected}; });
+    localStorage.setItem(draftKey(), JSON.stringify(d));
+  }catch(e){}
+}
+function loadDrafts(){ try{ return JSON.parse(localStorage.getItem(draftKey()) || "{}"); }catch(e){ return {}; } }
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function render(){
+  const app = $("app");
+  const banner = DEMO ? `<div class="demo-banner">Demo mode: not connected to the backend. Set ENDPOINT_URL in index.html.</div>` : "";
+  const screens = {landing:renderLanding, instructions:renderInstructions, map:renderMap, question:renderQuestion, submitting:renderSubmitting, done:renderDone};
+  app.innerHTML = banner + screens[state.screen]();
+  bind();
+}
+
+function renderLanding(){
+  const c = state.cfg;
+  const title = c ? c.title : "Lanstitut Entrance Examination";
+  let schedule = "";
+  if(c && c.opensAt){
+    schedule = c.status === "not_open" ? `The exam opens at <strong>${formatIST(c.opensAt)}</strong>. You can start until ${formatIST(c.closesAt)}.`
+      : c.status === "open" ? `You can start until <strong>${formatIST(c.closesAt)}</strong>. Once you start, you get the full exam time.`
+      : `The time to start this exam ended at <strong>${formatIST(c.closesAt)}</strong>.`;
+  }
+  const chips = c ? `
+    <div class="chips">
+      <span class="chip"><span class="dot" style="background:var(--green)"></span>Part A · ${c.partA.count} multiple-choice · ${c.partA.marks} marks</span>
+      <span class="chip"><span class="dot" style="background:var(--lilac)"></span>Part B · ${c.partB.count} short essays · ${c.partB.marks} marks</span>
+      <span class="chip"><span class="dot" style="background:var(--sun)"></span>${c.durationMinutes} minutes</span>
+    </div>` : "";
+  const invite = !c || c.inviteOnly;
+  return `
+  <div class="hero"><div class="hero-inner">
+    <div class="wordmark">lanstitut<small>BY EMVERSITY</small></div>
+    <h1>${esc(title)}</h1>
+    <p>Welcome. This exam checks your general knowledge, reasoning and written English. Take it in one sitting, on a laptop or desktop with a stable connection.</p>
+    ${chips}
+  </div></div>
+  <div class="screen">
+    ${schedule ? `<div class="note">${schedule}</div>` : ""}
+    <div class="card">
+      <label for="email">Email</label>
+      <input type="email" id="email" autocomplete="email" value="${esc(state.email)}">
+      ${invite ? `
+        <label for="code">Access code (from your invitation email)</label>
+        <input type="text" id="code" autocomplete="off" value="${esc(state.code)}" style="text-transform:uppercase;letter-spacing:.15em;">`
+      : `
+        <label for="name">Full name</label>
+        <input type="text" id="name" autocomplete="name" value="${esc(state.name)}">`}
+      ${state.error ? `<div class="error">${state.error}</div>` : ""}
+      <div class="btn-row"><button class="btn-primary" id="btnContinue" ${c ? "" : "disabled"}>${c ? "Continue" : "Loading…"}</button></div>
+    </div>
+    <p class="hint" style="margin-top:16px;">Need help? Contact ${support()}.</p>
+  </div>`;
+}
+
+function renderInstructions(){
+  const c = state.cfg;
+  const limit = c.tabSwitchLimit;
+  return `
+  <div class="screen">
+    <div class="eyebrow">${esc(c.title)}</div>
+    <h1>${state.resume ? "Continue your exam" : "Before you begin"}</h1>
+    <div class="card">
+      ${state.name ? `<p>Candidate: <strong>${esc(state.name)}</strong> (${esc(state.email)})</p>` : ""}
+      ${state.resume ? `<div class="note">You already started this exam. Your clock kept running; answers you submitted are saved.</div>` : ""}
+      <ul class="rules">
+        <li>You have <strong>${c.durationMinutes} minutes</strong>. The clock starts when you press Start and does not stop.</li>
+        <li><strong>Part A:</strong> ${c.partA.count} multiple-choice questions, ${c.partA.marks} marks. Choose one answer for each.</li>
+        <li><strong>Part B:</strong> ${c.partB.count} short essays, ${c.partB.marks} marks. Aim for the word count shown under each question. Essays are marked after the exam.</li>
+        <li>One question is shown at a time. <strong>Save &amp; go back</strong> keeps your draft. <strong>Submit answer</strong> locks it.</li>
+        <li>When time runs out, all answers and drafts are submitted automatically.</li>
+        <li>Copy and paste are turned off. Write your essays yourself.</li>
+        <li>Stay on this tab. ${limit > 0 ? `If you leave it, you get a warning. After ${limit} warning${limit > 1 ? "s" : ""}, the next time submits your exam.` : "If you leave it, your exam is submitted immediately."}</li>
+        <li>You can take this exam once.</li>
+      </ul>
+      <label class="option" style="margin-top:14px;">
+        <input type="checkbox" id="consent">
+        <span>I understand that this exam records when I leave the exam tab, and I will complete it on my own.</span>
+      </label>
+      ${state.error ? `<div class="error">${state.error}</div>` : ""}
+      <div class="btn-row">
+        <button class="btn-secondary" id="btnBack">Back</button>
+        <button class="btn-primary" id="btnStart">${state.resume ? "Continue exam" : "Start exam"}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function topbar(){
+  const done = state.questions.length - unanswered().length;
+  return `
+  ${state.violationMsg ? `<div class="violation-banner">${state.violationMsg}</div>` : ""}
+  <div class="topbar">
+    <div class="brand">lanstitut · ${esc(state.cfg.title)}</div>
+    <span class="progress-label">${done}/${state.questions.length} submitted</span>
+    <div class="timer" id="timer">${fmt((state.deadline - Date.now())/1000)}</div>
+  </div>`;
+}
+
+function renderMap(){
+  const grid = part => state.questions.filter(q => q.part === part).map(q => {
+    const a = state.answers[q.id];
+    const cls = a.submitted ? "done" : (a.text || a.selected ? "draft" : "");
+    return `<button class="qdot ${cls}" data-qid="${q.id}" ${a.submitted ? "disabled" : ""} aria-label="Question ${q.n}">${q.n}</button>`;
+  }).join("");
+  const left = unanswered().length;
+  const partInfo = (part, label) => {
+    const qs = state.questions.filter(q => q.part === part);
+    if(!qs.length) return "";
+    const done = qs.filter(q => state.answers[q.id].submitted).length;
+    return `<div class="part-title"><h3>${label}</h3><span class="hint">${done} of ${qs.length} submitted</span></div><div class="grid">${grid(part)}</div>`;
+  };
+  return `
+  ${topbar()}
+  <div class="screen">
+    <h2>Question overview</h2>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--card);border:1px solid var(--line)"></span>Not started</span>
+      <span><span class="sw" style="background:#FBF1DA;border:1px solid var(--amber)"></span>Draft saved</span>
+      <span><span class="sw" style="background:var(--green)"></span>Submitted</span>
+    </div>
+    ${partInfo("A", "Part A · Multiple choice")}
+    ${partInfo("B", "Part B · Essays")}
+    ${state.confirmFinish ? `
+      <div class="warn">${left ? `You still have <strong>${left} question${left > 1 ? "s" : ""}</strong> not submitted. Drafts are submitted as they are; empty questions score 0.` : "All questions are submitted."} You can't change anything after this.</div>
+      <div class="btn-row"><button class="btn-secondary" id="btnCancelFinish">Go back</button><button class="btn-danger" id="btnConfirmFinish">Submit exam</button></div>`
+    : `<div class="btn-row"><button class="btn-primary" id="btnFinish">Finish exam</button></div>`}
+  </div>`;
+}
+
+function renderQuestion(){
+  const q = state.questions.find(x => x.id === state.currentId);
+  const a = state.answers[q.id];
+  const partQs = state.questions.filter(x => x.part === q.part);
+  let body;
+  if(q.type === "mcq"){
+    body = q.options.map(o => `
+      <label class="option ${a.selected === o.key ? "checked" : ""}">
+        <input type="radio" name="opt" value="${o.key}" ${a.selected === o.key ? "checked" : ""}>
+        <span class="key">${o.key}.</span><span>${esc(o.text)}</span>
+      </label>`).join("");
+  } else {
+    const range = q.minWords && q.maxWords ? `${q.minWords}–${q.maxWords} words` : "";
+    body = `
+      <textarea id="essay" spellcheck="false" placeholder="Write your answer here…">${esc(a.text || "")}</textarea>
+      <div class="wordcount"><span id="wc"></span><span>${range ? "Aim for " + range : ""}</span></div>`;
+  }
+  return `
+  ${topbar()}
+  <div class="screen">
+    <div class="qmeta">
+      <span class="tag">${q.part === "A" ? "Part A · Multiple choice" : "Part B · Essay"} · Question ${q.n} of ${partQs.length}</span>
+      <span>${q.marks} mark${q.marks === 1 ? "" : "s"}</span>
+    </div>
+    <div class="prompt">${esc(q.prompt)}</div>
+    ${q.instructions ? `<div class="instructions">${esc(q.instructions)}</div>` : ""}
+    ${body}
+    <div id="qWarn"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" id="btnSave">Save &amp; go back</button>
+      <button class="btn-primary" id="btnSubmit">Submit answer</button>
+    </div>
+  </div>`;
+}
+
+function renderSubmitting(){
+  return `<div class="screen"><div class="final"><h1>Submitting your exam…</h1><p>Please keep this page open for a few seconds.</p></div></div>`;
+}
+
+function renderDone(){
+  const reason = state.doneReason;
+  const msg = reason === "time_limit" ? "Time is up. Your answers and drafts were submitted automatically."
+    : reason === "tab_switch_limit" ? "Your exam was submitted automatically because you left the exam tab too many times. Your answers up to that moment were saved."
+    : "Your answers have been submitted.";
+  return `
+  <div class="screen"><div class="final">
+    <div class="wordmark" style="margin-bottom:24px;">lanstitut<small>BY EMVERSITY</small></div>
+    <h1>Thank you${state.name ? ", " + esc(state.name.split(" ")[0]) : ""}</h1>
+    <p>${msg}</p>
+    <p>Lanstitut will share your result with you. You can close this window now.</p>
+    <p class="hint">Questions? Contact ${support()}.</p>
+  </div></div>`;
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+function bind(){
+  if(state.screen === "landing"){
+    const btn = $("btnContinue");
+    if(btn) btn.onclick = onContinue;
+  }
+  if(state.screen === "instructions"){
+    $("btnBack").onclick = () => { state.error = ""; state.screen = "landing"; render(); };
+    $("btnStart").onclick = onStart;
+  }
+  if(state.screen === "map"){
+    document.querySelectorAll(".qdot:not(.done)").forEach(b => b.onclick = () => openQuestion(b.dataset.qid));
+    if($("btnFinish")) $("btnFinish").onclick = () => { state.confirmFinish = true; render(); };
+    if($("btnCancelFinish")) $("btnCancelFinish").onclick = () => { state.confirmFinish = false; render(); };
+    if($("btnConfirmFinish")) $("btnConfirmFinish").onclick = () => endExam("completed");
+  }
+  if(state.screen === "question"){
+    const q = state.questions.find(x => x.id === state.currentId);
+    $("btnSave").onclick = () => { captureDraft(); stopQuestionClock(); saveDrafts(); state.screen = "map"; render(); };
+    $("btnSubmit").onclick = submitCurrent;
+    if(q.type === "mcq"){
+      document.querySelectorAll('input[name="opt"]').forEach(r => r.onchange = () => {
+        state.answers[q.id].selected = r.value;
+        document.querySelectorAll(".option").forEach(l => l.classList.toggle("checked", l.querySelector("input").checked));
+      });
+    } else {
+      const ta = $("essay");
+      const update = () => {
+        const n = words(ta.value);
+        const ok = (!q.minWords || n >= q.minWords) && (!q.maxWords || n <= q.maxWords);
+        $("wc").innerHTML = `<span class="${n ? (ok ? "ok" : "bad") : ""}">${n} word${n === 1 ? "" : "s"}</span>`;
+        state.answers[q.id].text = ta.value;
+      };
+      ta.oninput = () => { update(); delete state.lengthWarned[q.id]; };
+      ta.addEventListener("blur", saveDrafts);
+      update();
+      ta.focus();
+    }
+  }
+}
+
+async function onContinue(){
+  const email = $("email").value.trim();
+  const codeEl = $("code"), nameEl = $("name");
+  state.email = email;
+  if(codeEl) state.code = codeEl.value.trim().toUpperCase();
+  if(nameEl) state.name = nameEl.value.trim();
+  state.error = "";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ state.error = "Enter a valid email address."; render(); return; }
+  if(codeEl && !state.code){ state.error = "Enter the access code from your invitation email."; render(); return; }
+  if(nameEl && !state.name){ state.error = "Enter your full name."; render(); return; }
+
+  const btn = $("btnContinue");
+  btn.disabled = true; btn.textContent = "Checking…";
+  try{
+    const r = await apiGet("check", {email, code:state.code, name:state.name});
+    if(!r.ok){ state.error = esc(r.message || "You can't start the exam right now."); render(); return; }
+    if(r.name) state.name = r.name;
+    state.resume = !!r.resume;
+    state.screen = "instructions";
+  }catch(e){
+    state.error = "Could not reach the exam server. Check your internet connection and try again.";
+  }
+  render();
+}
+
+async function onStart(){
+  if(!$("consent").checked){ state.error = "Please tick the box to confirm you have read the rules."; render(); return; }
+  const btn = $("btnStart");
+  btn.disabled = true; btn.textContent = "Starting…";
+  let r;
+  try{
+    r = await apiGet("start", {email:state.email, code:state.code, name:state.name});
+  }catch(e){
+    state.error = "Could not reach the exam server. Check your internet connection and try again.";
+    render(); return;
+  }
+  if(!r.ok){ state.error = esc(r.message || "You can't start the exam right now."); render(); return; }
+
+  state.error = "";
+  state.attemptId = r.attemptId;
+  state.name = r.name || state.name;
+  state.tabSwitches = r.tabSwitches || 0;
+  state.tabLimit = r.tabSwitchLimit;
+  // Remaining time comes from the server's clock, so changing the computer's clock doesn't help.
+  state.deadline = Date.now() + (r.durationSec * 1000 - (r.serverNow - r.startedAt));
+
+  const byPart = part => {
+    const list = r.questions.filter(q => q.part === part);
+    return r.shuffle ? shuffled(list) : list;
+  };
+  state.questions = byPart("A").concat(byPart("B"));
+  ["A","B"].forEach(part => state.questions.filter(q => q.part === part).forEach((q, i) => { q.n = i + 1; }));
+
+  const drafts = loadDrafts();
+  state.questions.forEach(q => {
+    const d = drafts[q.id] || {};
+    state.answers[q.id] = {selected:d.selected || null, text:d.text || "", timeSpent:0, submitted:r.answered.indexOf(q.id) !== -1};
+  });
+
+  state.active = true;
+  startTimer();
+  if(unanswered().length === 0){ endExam("completed"); return; }
+  state.screen = "map";
+  render();
+}
+
+/* ============================================================
+   EXAM FLOW
+   ============================================================ */
+function startTimer(){
+  clearInterval(state.timerHandle);
+  state.timerHandle = setInterval(() => {
+    const left = (state.deadline - Date.now()) / 1000;
+    const el = $("timer");
+    if(el){ el.textContent = fmt(left); el.classList.toggle("low", left < 300); }
+    if(left <= 0) endExam("time_limit");
+  }, 1000);
+}
+
+function openQuestion(id){
+  state.currentId = id;
+  state.qStart = Date.now();
+  state.screen = "question";
+  render();
+}
+
+function stopQuestionClock(){
+  if(state.currentId && state.qStart){
+    state.answers[state.currentId].timeSpent += (Date.now() - state.qStart) / 1000;
+  }
+  state.qStart = null;
+}
+
+function captureDraft(){
+  const q = state.questions.find(x => x.id === state.currentId);
+  if(!q) return;
+  if(q.type === "mcq"){
+    const r = document.querySelector('input[name="opt"]:checked');
+    if(r) state.answers[q.id].selected = r.value;
+  } else if($("essay")){
+    state.answers[q.id].text = $("essay").value;
+  }
+}
+
+function showQWarn(html){ const el = $("qWarn"); if(el) el.innerHTML = `<div class="warn">${html}</div>`; }
+
+function submitCurrent(){
+  captureDraft();
+  const q = state.questions.find(x => x.id === state.currentId);
+  const a = state.answers[q.id];
+  if(q.type === "mcq" && !a.selected){ showQWarn("Choose an answer, or use <strong>Save &amp; go back</strong> to come back to it later."); return; }
+  if(q.type === "essay"){
+    const n = words(a.text);
+    if(!n){ showQWarn("Write your answer before submitting."); return; }
+    const short = q.minWords && n < q.minWords, long = q.maxWords && n > q.maxWords;
+    if((short || long) && !state.lengthWarned[q.id]){
+      state.lengthWarned[q.id] = true;
+      showQWarn(`Your answer has <strong>${n} words</strong>; this question asks for ${q.minWords}–${q.maxWords}. Press <strong>Submit answer</strong> again to submit anyway.`);
+      return;
+    }
+  }
+  stopQuestionClock();
+  sendAnswer(q, false);
+  saveDrafts();
+
+  // Go to the next unsubmitted question after this one; then wrap around; then the overview.
+  const i = state.questions.findIndex(x => x.id === q.id);
+  const next = state.questions.slice(i + 1).concat(state.questions.slice(0, i)).find(x => !state.answers[x.id].submitted);
+  if(next) openQuestion(next.id);
+  else { state.confirmFinish = true; state.screen = "map"; render(); }
+}
+
+function sendAnswer(q, auto){
+  const a = state.answers[q.id];
+  a.submitted = true;
+  return apiPost({
+    type:"answer", attemptId:state.attemptId, questionId:q.id,
+    selected: q.type === "mcq" ? (a.selected || "") : "",
+    text: q.type === "essay" ? (a.text || "") : "",
+    timeSpentSec: Math.round(a.timeSpent), auto
+  });
+}
+
+async function endExam(reason){
+  if(!state.active) return;
+  state.active = false;
+  clearInterval(state.timerHandle);
+  if(state.screen === "question"){ captureDraft(); stopQuestionClock(); }
+  state.doneReason = reason;
+  state.screen = "submitting";
+  render();
+
+  // Every question not yet submitted goes in as it stands (drafts included, empty = no answer).
+  unanswered().forEach(q => sendAnswer(q, reason !== "completed"));
+  // Wait for the answers to arrive before closing the attempt (at most 15 s).
+  await Promise.race([Promise.allSettled(state.inflight), new Promise(r => setTimeout(r, 15000))]);
+  await apiPost({type:"finish", attemptId:state.attemptId, reason});
+
+  try{ localStorage.removeItem(draftKey()); }catch(e){}
+  state.screen = "done";
+  render();
+}
+
+/* ============================================================
+   INTEGRITY: leaving the tab, copy/paste
+   Best effort only: a browser can tell when this tab is hidden, but not
+   what is on a second screen or another device.
+   ============================================================ */
+document.addEventListener("visibilitychange", () => {
+  if(!document.hidden || !state.active) return;
+  state.tabSwitches++;
+  apiPost({type:"violation", attemptId:state.attemptId, reason:"tab_hidden"});
+  if(state.tabSwitches > state.tabLimit){ endExam("tab_switch_limit"); return; }
+  const left = state.tabLimit - state.tabSwitches + 1;
+  state.violationMsg = `Warning ${state.tabSwitches} of ${state.tabLimit}: you left the exam tab. ` +
+    (left === 1 ? "If you leave it again, your exam is submitted." : `You can leave ${left - 1} more time${left - 1 > 1 ? "s" : ""}; after that your exam is submitted.`);
+  if(state.screen === "question") captureDraft();
+  render();
+});
+
+["copy","cut","paste","drop","contextmenu"].forEach(evt => {
+  document.addEventListener(evt, e => { if(state.active) e.preventDefault(); });
+});
+
+window.addEventListener("beforeunload", e => {
+  if(state.active){ saveDrafts(); e.preventDefault(); e.returnValue = ""; }
+});
+
+/* ============================================================
+   DEMO MODE (no backend): three made-up questions to preview the screens.
+   The real questions and answer key live in the Google Sheet.
+   ============================================================ */
+function demoGet(action){
+  const cfg = {ok:true, title:"Lanstitut Entrance Examination (demo)", set:"DEMO", durationMinutes:10, inviteOnly:false,
+    supportEmail:"admin@lanstitut.com", tabSwitchLimit:2, partA:{count:2, marks:2}, partB:{count:1, marks:15}, status:"open"};
+  if(action === "config") return Promise.resolve(cfg);
+  if(action === "check") return Promise.resolve({ok:true, name:"Demo Candidate", resume:false});
+  return Promise.resolve({
+    ok:true, attemptId:"demo", name:"Demo Candidate", durationSec:600, startedAt:Date.now(), serverNow:Date.now(),
+    tabSwitches:0, tabSwitchLimit:2, shuffle:false, answered:[],
+    questions:[
+      {id:"A1", part:"A", qNo:1, type:"mcq", marks:1, prompt:"Demo: which colour do you get by mixing blue and yellow?", options:[{key:"A",text:"Red"},{key:"B",text:"Green"},{key:"C",text:"Purple"},{key:"D",text:"Orange"}]},
+      {id:"A2", part:"A", qNo:2, type:"mcq", marks:1, prompt:"Demo: 7 × 6 = ?", options:[{key:"A",text:"36"},{key:"B",text:"40"},{key:"C",text:"42"},{key:"D",text:"48"}]},
+      {id:"B1", part:"B", qNo:1, type:"essay", marks:15, minWords:150, maxWords:200, prompt:"Demo: describe your favourite place to study and why it helps you.", instructions:"Write 150–200 words."}
+    ]
+  });
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+render();
+apiGet("config").then(c => {
+  if(c && c.ok){ state.cfg = c; }
+  else state.error = esc((c && c.message) || "The exam is not available right now.");
+  render();
+}).catch(() => { state.error = "Could not reach the exam server. Check your internet connection and reload the page."; render(); });
+</script>
+</body>
+</html>
